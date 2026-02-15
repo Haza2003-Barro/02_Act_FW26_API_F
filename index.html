@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>VUE</title>
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/estilos.css" />
+        <!--script src="https://unpkg.com/axios@1.13.2/dist/axios.min.js"></script-->
+    </head>
+    <body>
+        <header class="bg-success text-center text-white">
+            <span class="h2">VUE</span>
+        </header>
+
+        <section class="container-fluid text-center" id="contenedor">
+            <div class="row">
+                <h2 class="col-12">Personajes</h2>
+                <div class="card col-2 p-3 mt-3" v-for="personaje in personajesFiltrados" :key="personaje.id">
+                    <img class="card-img-top" :src="personaje.image" :title="personaje.name">
+                    <div class="card-body">
+                        <h5 class="card-title">{{personaje.name}}</h5>
+                        <p class="card-text">Ki: {{personaje.ki}}</p>
+                        <h5 class="card-title">Raza: {{personaje.race}}</h5>
+                        <a href="#" class="btn btn-primary"  @click.prevent="verMas(personaje)">Ver mas......</a>
+
+                    </div>
+
+                </div>
+               </div>
+                    
+               <div class="container d-flex justify-content-between mt-4">
+                <button class="btn filter-bnt btn-secondary" @click="filtrarPorCategoria('Saiyan')">Saiyans</button>
+                <button class="btn filter-bnt btn-secondary" @click="filtrarPorCategoria('Namekian')">Namekians</button>
+                <button class="btn filter-bnt btn-secondary" @click="filtrarPorCategoria('Human')">Humans</button>
+                <button class="btn filter-bnt btn-secondary" @click="filtrarPorCategoria('Frieza Race')">Frieza Race</button>
+                <button class="btn filter-bnt btn-secondary" @click="filtrarPorCategoria('Android')">Androids</button>
+                </div>
+
+    <div v-if="ventanaI" class="modal-overlay">
+        <div class="modal-contenido">
+            <h4>{{personajeSeleccionado.name}}</h4>
+            <img :src="personajeSeleccionado.image" class="img-fluid mb-3">
+            <p><strong>Genero:</strong> {{personajeSeleccionado.gender}}</p>
+            <p><strong>Descripcion:</strong></p>
+            <p>{{personajeSeleccionado.description}}</p>
+        </div>
+    </div>
+
+        <div class="bg-dark text-center text-white">
+            <span class="h2">Frameworks</span>
+        </div>
+        </section> 
+        <script src="js/vue3.js"></script>
+        <script src="js/axios.min.js"></script>
+        <!--https://github.com/axios/axios-->
+        <script src="js/funciones.js"></script>
+    </body>
+</html>
